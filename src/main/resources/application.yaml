@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: mercury-catalog-service
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  info:
+    application:
+      name: "mercury-catalog-service"
+      version: "@project.version@"
