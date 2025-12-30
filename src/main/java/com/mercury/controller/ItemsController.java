@@ -9,7 +9,7 @@ import java.math.BigInteger;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = "/items")
+@RequestMapping(value = "/api/v1/items")
 public class ItemsController {
 
     private final ItemsService itemService;
