@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: mercury-catalog-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mercury
+    username: postuser
+    password: postpass
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    schemas: mercury
+    default-schema: mercury
+    enabled: true
+    baseline-on-migrate: true
+#    user: flyway_user
+#    password: flywaypass
+    locations: classpath:db/migration
+
+logging:
+  level:
+    root: INFO
+    org.springframework.boot.context.config: INFO
+    org.springframework.core.env: INFO
+    org.flywaydb: INFO
+    org.springframework.boot.autoconfigure.flyway: INFO
+    com.zaxxer.hikari: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
