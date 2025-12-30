@@ -3,16 +3,16 @@ spring:
     name: mercury-catalog-service
   datasource:
     url: jdbc:postgresql://localhost:5432/mercury
-    username: postuser
-    password: postpass
+    username: catalog_service
+    password: catalogpass
     driver-class-name: org.postgresql.Driver
   flyway:
     schemas: mercury
     default-schema: mercury
     enabled: true
     baseline-on-migrate: true
-#    user: flyway_user
-#    password: flywaypass
+    user: flyway_user
+    password: flywaypass
     locations: classpath:db/migration
 
 logging:
