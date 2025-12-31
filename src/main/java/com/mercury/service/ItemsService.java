@@ -1,5 +1,6 @@
 package com.mercury.service;
 
+import com.mercury.model.Category;
 import com.mercury.model.Item;
 import com.mercury.repository.ItemsRepository;
 import org.springframework.stereotype.Service;
@@ -25,5 +26,9 @@ public class ItemsService {
 
     public List<Item> getAllItems(){
         return itemRepository.getAllItems();
+    }
+
+    public List<Item> getItemsByCategory(Category category, Integer limit){
+        return itemRepository.getItemsByCategory(category, limit);
     }
 }

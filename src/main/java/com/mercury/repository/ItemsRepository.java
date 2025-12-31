@@ -75,4 +75,18 @@ public class ItemsRepository {
                 """;
         return jdbcTemplate.query(query, (rs, rowNum) -> mapItem(rs));
     }
+
+    public List<Item> getItemsByCategory(Category category, Integer limit){
+        StringBuilder query = new StringBuilder("""
+                    SELECT id, name, description, sku, category, available_qty, created_at, modified_at
+                    FROM mercury.items WHERE category=? ORDER BY id
+                """);
+
+        if(limit != null && limit > 0){
+            query.append(" LIMIT ?");
+            return jdbcTemplate.query(query.toString(), (rs, rowNum) -> mapItem(rs), category.name(), limit);
+        }
+
+        return jdbcTemplate.query(query.toString(), (rs, rowNum) -> mapItem(rs), category.name());
+    }
 }

@@ -1,5 +1,6 @@
 package com.mercury.controller;
 
+import com.mercury.model.Category;
 import com.mercury.model.Item;
 import com.mercury.service.ItemsService;
 import org.springframework.http.MediaType;
@@ -31,5 +32,11 @@ public class ItemsController {
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public Item createItem(@RequestBody Item item){
         return itemService.createItem(item);
+    }
+
+    @GetMapping(value = "/category", produces = MediaType.APPLICATION_JSON_VALUE)
+    public List<Item> getItemsByCategory(@RequestParam(value = "category") String category, @RequestParam(value = "limit", required = false) Integer limit){
+        Category cat = Category.valueOf(category.toUpperCase());
+        return itemService.getItemsByCategory(cat, limit);
     }
 }

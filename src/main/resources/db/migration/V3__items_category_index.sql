@@ -1,0 +1,1 @@
+CREATE INDEX idx_items_category_id ON mercury.items (category, id);
