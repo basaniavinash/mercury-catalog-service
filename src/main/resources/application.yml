@@ -2,7 +2,6 @@ spring:
   application:
     name: mercury-catalog-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/mercury
     username: catalog_service
     password: catalogpass
     driver-class-name: org.postgresql.Driver
