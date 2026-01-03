@@ -2,6 +2,7 @@ package com.mercury.model;
 
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.Timestamp;
 
@@ -19,4 +20,5 @@ public class Item {
     private int availableQty;
     private Timestamp createdAt;
     private Timestamp modifiedAt;
+    private BigDecimal unitPrice;
 }

@@ -32,6 +32,7 @@ public class ItemsRepository {
                 .availableQty(rs.getInt("available_qty"))
                 .createdAt(rs.getTimestamp("created_at"))
                 .modifiedAt(rs.getTimestamp("modified_at"))
+                .unitPrice(rs.getBigDecimal("unit_price"))
                 .build();
     }
 
@@ -46,8 +47,8 @@ public class ItemsRepository {
     public Item createItem(Item item){
         String query = """
                 INSERT INTO mercury.items
-                (name, sku, description, category, available_qty)
-                VALUES (?, ?, ?, ?, ?);
+                (name, sku, description, category, available_qty, unit_price)
+                VALUES (?, ?, ?, ?, ?, ?);
                 """;
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
@@ -60,6 +61,7 @@ public class ItemsRepository {
                     ps.setString(3, item.getDescription());
                     ps.setString(4, item.getCategory().name());
                     ps.setInt(5, item.getAvailableQty());
+                    ps.setBigDecimal(6, item.getUnitPrice());
                     return ps;
                 }, keyHolder
         );
@@ -70,7 +72,7 @@ public class ItemsRepository {
 
     public List<Item> getAllItems(){
         String query = """
-                SELECT id, name, description, sku, available_qty, category, created_at, modified_at
+                SELECT id, name, description, sku, available_qty, category, unit_price, created_at, modified_at
                 FROM mercury.items
                 """;
         return jdbcTemplate.query(query, (rs, rowNum) -> mapItem(rs));
@@ -78,7 +80,7 @@ public class ItemsRepository {
 
     public List<Item> getItemsByCategory(Category category, Integer limit){
         StringBuilder query = new StringBuilder("""
-                    SELECT id, name, description, sku, category, available_qty, created_at, modified_at
+                    SELECT id, name, description, sku, category, unit_price, available_qty, created_at, modified_at
                     FROM mercury.items WHERE category=? ORDER BY id
                 """);
 
