@@ -6,6 +6,20 @@ spring:
     username: catalog_service
     password: catalogpass
     driver-class-name: org.postgresql.Driver
+    hikari:
+      # --- Pool sizing ---
+      maximum-pool-size: 10        # hard cap: only 10 DB connections in-flight
+      minimum-idle: 2              # keep a couple warm
+      idle-timeout: 30000          # ms; how long an idle connection can sit
+      max-lifetime: 1800000        # ms; retire connections before PG/network does
+      keepalive-time: 0            # off (fine for local)
+
+      # --- Backpressure / fail-fast knob (THIS is the big one) ---
+      connection-timeout: 300      # ms; how long a request may wait for a DB conn
+
+      # --- Optional safety ---
+      validation-timeout: 1000     # ms; don’t spend forever validating conns
+      leak-detection-threshold: 0  # keep 0 for now (turn on later if debugging leaks)
 
   flyway:
     enabled: true
@@ -17,6 +31,14 @@ spring:
     baseline-on-migrate: true
     # IMPORTANT: catalog should only see catalog migrations
     locations: classpath:db/migration/catalog
+
+server:
+  tomcat:
+    threads:
+      max: 100                     # request execution concurrency
+      min-spare: 10
+    accept-count: 100              # queue length when all threads are busy
+    connection-timeout: 5s         # how long to wait for request data on new conn
 
 logging:
   level:
