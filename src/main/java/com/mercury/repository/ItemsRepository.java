@@ -91,4 +91,13 @@ public class ItemsRepository {
 
         return jdbcTemplate.query(query.toString(), (rs, rowNum) -> mapItem(rs), category.name());
     }
+
+    public int updateItemQty(Item item){
+        String sql = """
+                    UPDATE mercury.items
+                    SET available_qty=available_qty+?
+                    WHERE id=?;
+                """;
+        return jdbcTemplate.update(sql, item.getAvailableQty(), item.getId());
+    }
 }

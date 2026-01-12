@@ -20,6 +20,10 @@ spring:
       # --- Optional safety ---
       validation-timeout: 1000     # ms; don’t spend forever validating conns
       leak-detection-threshold: 0  # keep 0 for now (turn on later if debugging leaks)
+  data:
+    redis:
+      port: 6379
+      timeout: 2s
 
   flyway:
     enabled: true

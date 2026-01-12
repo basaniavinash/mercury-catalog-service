@@ -39,4 +39,9 @@ public class ItemsController {
         Category cat = Category.valueOf(category.toUpperCase());
         return itemService.getItemsByCategory(cat, limit);
     }
+
+    @PutMapping
+    public void updateItemQty(@RequestBody Item item){
+        itemService.updateItemQty(item);
+    }
 }
