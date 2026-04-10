@@ -13,7 +13,7 @@ jobs:
             - name: Configure AWS Credentials
               uses: aws-actions/configure-aws-credentials@v4
               with:
-                  role-to-assume: arn:aws:iam::211125613866:role/github-oidc-role
+                  role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-oidc-role
                   aws-region: us-east-1
             - name: Who am I?
               run: aws sts get-caller-identity
